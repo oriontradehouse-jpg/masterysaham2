@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orion TradeHouse Academy</title>
+    <meta name="theme-color" content="#0a0712" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand" role="banner">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M7 13c2.6 0 5 1.1 5 3.3S9.6 20 7 20 2 18.9 2 16.3 4.4 13 7 13Z" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>
+              <path d="M17 4c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5Z" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>
+              <path d="M8.8 12.2 13 10.4" stroke="rgba(255,255,255,.6)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="brandName">ORION<br /><small>TRADEHOUSE ELITE</small></h1>
+          </div>
+        </div>
+
+        <div class="search" role="search">
+          <span class="icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>
+              <path d="M16.3 16.3 21 21" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input id="searchInput" type="search" placeholder="Cari materi e-course..." autocomplete="off" />
+        </div>
+
+        <div class="progressCard" aria-live="polite">
+          <div class="progressRow">
+            <div class="ring" id="progressRing">0%</div>
+            <div class="progressMeta">
+              <b>PROGRESS ANDA</b>
+              <span id="progressText">0 / 0 selesai</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navigasi utama">
+          <button class="navBtn active" id="navDashboard" type="button" data-view="dashboard">
+            <span aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 11h7V4H4v7Zm9 9h7v-9h-7v9ZM4 20h7v-7H4v7Zm9-9h7V4h-7v7Z" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Dashboard
+            <span class="pill">Orion</span>
+          </button>
+          <button class="navBtn" id="navModules" type="button" data-view="modules">
+            <span aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2Z" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Modul Video
+            <span class="pill" id="pillTotal">0</span>
+          </button>
+        </nav>
+
+        <div class="member">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <b>Elite Member</b>
+            <span>Orion Academy Player</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <button class="menuBtn" id="menuBtn" type="button" aria-label="Buka menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="crumb" id="crumb">Dashboard <span style="opacity:.7">›</span> <b>Beranda</b></div>
+          <div class="topActions">
+            <div class="chip" id="chipTools">Kalkulator Riset & Risk</div>
+            <div class="chip">Dashboard</div>
+          </div>
+        </div>
+
+        <section id="viewRoot"></section>
+      </main>
+    </div>
+
+    <!-- Modal Player -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Pemutar video">
+      <div class="player" id="player">
+        <div class="playerTop">
+          <div class="title" id="playerTitle">Memutar video</div>
+          <div class="pActions">
+            <button class="mini" id="openOriginalBtn" type="button">Buka Link</button>
+            <button class="mini" id="fullscreenBtn" type="button">Perbesar</button>
+            <button class="close" id="closeBtn" type="button" aria-label="Tutup">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M6 6l12 12M18 6 6 18" stroke="rgba(255,255,255,.85)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="frameWrap" id="frameWrap">
+          <iframe
+            id="playerFrame"
+            title="Video"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+        <div class="hint">
+          Jika video tidak muncul, kemungkinan link Drive butuh akses atau browser memblokir embed. Klik <b>Buka Link</b> untuk memutar langsung di Google Drive.
+        </div>
+      </div>
+    </div>
+
+    <script src="./modules.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
